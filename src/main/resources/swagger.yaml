@@ -1,0 +1,119 @@
+openapi: 3.0.0
+info:
+  title: Employee Management System
+  version: 1.0.0
+  description: Employee CRUD operations
+
+paths:
+  /employee:
+    post:
+      tags:
+        - Employee
+      summary: Add employee details
+      operationId: addEmployee
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmployeeDto'
+      responses:
+        '201':
+          description: Employee Created
+          content:
+            application/json:
+              schema:
+                type: string
+
+    get:
+      tags:
+        - Employee
+      summary: Get all employee details
+      operationId: getAllEmployee
+      responses:
+        '200':
+          description: List of employees
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/EmployeeDto'
+
+
+  /employee/{id}:
+    get:
+      tags:
+        - Employee
+      summary: Get employee by id
+      operationId: getEmployee
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+
+      responses:
+        '200':
+          description: Get employee details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EmployeeDto"
+
+    put:
+      tags:
+        - Employee
+      summary: Update employee by id
+      operationId: UpdateEmployee
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmployeeDto'
+
+      responses:
+        '201':
+          description: Updated employee details
+          content:
+            application/json:
+              schema:
+                type: string
+
+    delete:
+      tags:
+        - Employee
+      summary: Delete Employee by id
+      operationId: deleteEmployee
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+
+      responses:
+        '204':
+          description: Delete Employee Successfully
+          content:
+            application/json:
+              schema:
+                type: string
+
+
+components:
+  schemas:
+    EmployeeDto:
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        dept:
+          type: string
